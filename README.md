@@ -22,9 +22,12 @@ Tab5 側の改造は不要です（既存の `/api/*` をそのまま利用）�
 CoreS3 (このリモコン)  ──Wi-Fi/HTTP──▶  Tab5 "Display Plus"  ──BLE──▶  号機1〜8
 ```
 
-- 同じ Wi-Fi 上で mDNS により Tab5（`bluetti.local`）を自動発見
+- Tab5 の自動発見：まず mDNS（`bluetti.local`）、通らなければ同じサブネットを
+  スキャンして `/api/status` に応答するホストを探す（iPhone テザリングなど
+  mDNS が通らない環境でも繋がる）
 - ボタン操作を `GET /api/next` `/api/ac` `/api/dc` `/api/led` で送信
 - `GET /api/status`（JSON）を約1.5秒ごとに取得して状態表示
+- UI は Tab5 風のサイバー配色＋2×2（田の字）ボタン
 
 ## 初回セットアップ（Wi-Fi）
 
